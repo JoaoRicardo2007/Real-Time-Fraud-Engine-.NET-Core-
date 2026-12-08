@@ -4,7 +4,7 @@ namespace FraudEngine.Application.Abstractions;
 
 public interface IRiskRule
 {
-    RiskRuleResult Evaluate(Transaction transaction);
+    RiskRuleResult Evaluate(Transaction transaction, int recentTransactionCount);
 }
 
 public sealed record RiskRuleResult(

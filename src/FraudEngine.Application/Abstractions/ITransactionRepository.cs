@@ -14,4 +14,9 @@ public interface ITransactionRepository
         string userId,
         string externalTransactionId,
         CancellationToken cancellationToken = default);
+
+    Task<int> CountRecentTransactionsAsync(
+    string userId,
+    DateTime sinceUtc,
+    CancellationToken cancellationToken = default);
 }

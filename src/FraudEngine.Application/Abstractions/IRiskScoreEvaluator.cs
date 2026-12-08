@@ -4,6 +4,6 @@ namespace FraudEngine.Application.Abstractions
 {
     public interface IRiskScoreEvaluator
     {
-        int CalculateRiskScore(Transaction transaction);
+        int CalculateRiskScore(Transaction transaction, int recentTransactionCount);
     }
 }

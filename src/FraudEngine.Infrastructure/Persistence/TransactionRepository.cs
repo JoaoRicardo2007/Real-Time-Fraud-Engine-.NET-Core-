@@ -33,4 +33,17 @@ public sealed class TransactionRepository(FraudEngineDbContext dbContext) : ITra
                     && transaction.ExternalTransactionId == externalTransactionId,
                 cancellationToken);
     }
+
+    public Task<int> CountRecentTransactionsAsync(
+        string userId,
+        DateTime sinceUtc,
+        CancellationToken cancellationToken = default)
+    {
+        return dbContext.Transactions
+            .CountAsync(
+                transaction =>
+                    transaction.UserId == userId &&
+                    transaction.CreatedAt >= sinceUtc,
+                cancellationToken);
+    }
 }

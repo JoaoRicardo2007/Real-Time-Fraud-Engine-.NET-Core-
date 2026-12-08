@@ -21,7 +21,10 @@ public class EvaluateTransactionHandlerTests
         var transactionRepository = Substitute.For<ITransactionRepository>();
         var logger = Substitute.For<ILogger<EvaluateTransactionHandler>>();
         var cancellationToken = new CancellationTokenSource().Token;
-        riskScoreEvaluator.CalculateRiskScore(Arg.Any<Transaction>()).Returns(riskScore);
+        riskScoreEvaluator.CalculateRiskScore(
+            Arg.Any<Transaction>(),
+            Arg.Any<int>())
+            .Returns(riskScore);
         var handler = new EvaluateTransactionHandler(
             riskScoreEvaluator,
             transactionRepository,

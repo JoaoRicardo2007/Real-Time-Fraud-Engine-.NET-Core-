@@ -5,7 +5,7 @@ namespace FraudEngine.Infrastructure.Risk;
 
 public sealed class AmountRiskRule : IRiskRule
 {
-    public RiskRuleResult Evaluate(Transaction transaction)
+    public RiskRuleResult Evaluate(Transaction transaction, int recentTransactionCount)
     {
         var (score, reason) = transaction.Amount switch
         {

@@ -35,6 +35,14 @@ public class EvaluateTransactionHandler : IRequestHandler<EvaluateTransactionCom
             return ToResult(existingTransaction);
         }
 
+        var sinceUtc = DateTime.UtcNow.AddMinutes(-5);
+
+        var recentTransactionCount =
+            await _transactionRepository.CountRecentTransactionsAsync(
+                command.UserId,
+                sinceUtc,
+                cancellationToken);
+
         var transaction = new Transaction(
             command.ExternalTransactionId,
             command.UserId,
@@ -44,7 +52,7 @@ public class EvaluateTransactionHandler : IRequestHandler<EvaluateTransactionCom
             command.DeviceFingerprint,
             command.Location);
 
-        var riskScore = _riskScoreEvaluator.CalculateRiskScore(transaction);
+        var riskScore = _riskScoreEvaluator.CalculateRiskScore(transaction, recentTransactionCount);
 
         transaction.UpdateTransactionStatus(riskScore);
 

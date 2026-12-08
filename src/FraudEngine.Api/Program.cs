@@ -24,7 +24,7 @@ builder.Services.AddMediatR(configuration =>
 builder.Services.AddDbContext<FraudEngineDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("FraudEngine")));
 builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
-builder.Services.AddScoped<IRiskRule, AmountRiskRule>();
+builder.Services.AddScoped<IRiskRule, TransactionVelocityRiskRule>();
 builder.Services.AddScoped<IRiskScoreEvaluator, RiskScoreEvaluator>();
 
 var app = builder.Build();
