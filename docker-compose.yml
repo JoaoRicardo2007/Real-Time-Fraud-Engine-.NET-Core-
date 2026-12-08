@@ -6,9 +6,9 @@ services:
     environment:
       POSTGRES_DB: fraud_engine
       POSTGRES_USER: fraud_engine
-      POSTGRES_PASSWORD: fraud_engine_password
+      POSTGRES_PASSWORD: fraud_engine123
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - fraud-engine-postgres-data:/var/lib/postgresql/data
     healthcheck:
